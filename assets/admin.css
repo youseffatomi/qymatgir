@@ -1,0 +1,598 @@
+/* =========================================================
+   قیمت‌گیر — استایل نوار آمار و پیل‌ها
+   ========================================================= */
+
+.qb-tick-stats {
+	margin: 14px 0 18px;
+}
+
+/* --- پنل آمار --- */
+.qb-panel {
+	background: #fff;
+	border: 1px solid #e2e4e7;
+	border-radius: 14px;
+	padding: 16px 18px;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.04);
+}
+
+.qb-panel--live {
+	border-inline-start: 4px solid #2271b1;
+}
+
+.qb-panel--archive {
+	border-inline-start: 4px solid #7bc98a;
+}
+
+.qb-panel--empty {
+	border-inline-start: 4px solid #c3c4c7;
+}
+
+.qb-panel--resync {
+	border-inline-start: 4px solid #2271b1;
+}
+
+/* حالت «در حال اجرا»: فقط نوار پیشرفت */
+.qb-panel--running {
+	border-inline-start: 4px solid #2271b1;
+}
+
+.qb-panel--running .qb-live-strip {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+/* کارت بازبررسی، آخرین عنصر باکس است؛ بدون حاشیهٔ اضافی پایین */
+.qb-panel--resync .qb-metrics {
+	margin-bottom: 0;
+}
+
+.qb-panel__top {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 14px;
+}
+
+.qb-panel__title {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.qb-panel__eyebrow {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: #8c8f94;
+}
+
+.qb-panel__window {
+	font-size: 15px;
+	font-weight: 700;
+	color: #1d2327;
+}
+
+.qb-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+/* --- پیل‌ها (برچسب‌های کپسولی) --- */
+.qb-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	border-radius: 999px;
+	padding: 5px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+	background: #f0f0f1;
+	color: #1d2327;
+	border: 1px solid transparent;
+	white-space: nowrap;
+}
+
+.qb-pill--ok {
+	background: #edfaef;
+	color: #007017;
+	border-color: #b8e6bf;
+}
+
+.qb-pill--info {
+	background: #eef4ff;
+	color: #135e96;
+	border-color: #c5d9f1;
+}
+
+.qb-pill--warn {
+	background: #fcf9e8;
+	color: #8a6100;
+	border-color: #f0dfa8;
+}
+
+.qb-pill--err {
+	background: #fcf0f1;
+	color: #b32d2e;
+	border-color: #f0b8ba;
+}
+
+.qb-pill--muted {
+	background: #f0f0f1;
+	color: #50575e;
+	border-color: #e2e4e7;
+}
+
+.qb-pill--done {
+	background: #edfaef;
+	color: #007017;
+	border-color: #7bc98a;
+}
+
+.qb-pill--live {
+	background: #eef4ff;
+	color: #135e96;
+	border-color: #c5d9f1;
+}
+
+.qb-live-dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-inline-start: 6px;
+	border-radius: 50%;
+	background: #2271b1;
+	animation: qb-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes qb-pulse {
+	0%, 100% { opacity: 0.25; }
+	50% { opacity: 1; }
+}
+
+/* --- کارت‌های شمارنده --- */
+.qb-metrics {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.qb-metric {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: #f6f7f7;
+	border: 1px solid #f0f0f1;
+}
+
+.qb-metric__value {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: #1d2327;
+	font-variant-numeric: tabular-nums;
+}
+
+.qb-metric__label {
+	font-size: 11px;
+	font-weight: 600;
+	color: #646970;
+}
+
+.qb-metric--ok {
+	background: #f2fbf4;
+	border-color: #d6f0db;
+}
+.qb-metric--ok .qb-metric__value { color: #007017; }
+
+.qb-metric--info {
+	background: #f3f7ff;
+	border-color: #dbe6fa;
+}
+.qb-metric--info .qb-metric__value { color: #135e96; }
+
+.qb-metric--warn {
+	background: #fdfaec;
+	border-color: #f3e7b8;
+}
+.qb-metric--warn .qb-metric__value { color: #8a6100; }
+
+.qb-metric--err {
+	background: #fdf2f3;
+	border-color: #f4cccf;
+}
+.qb-metric--err .qb-metric__value { color: #b32d2e; }
+
+.qb-metric--muted .qb-metric__value { color: #646970; }
+
+/* --- نوار پیشرفت --- */
+.qb-progress {
+	height: 10px;
+	margin: 0 0 6px;
+	border-radius: 999px;
+	background: #eef0f1;
+	overflow: hidden;
+}
+
+.qb-progress__bar {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #2271b1, #3f9ce0);
+	transition: width 0.6s ease;
+}
+
+.qb-progress--done .qb-progress__bar {
+	background: linear-gradient(90deg, #007017, #2fbf4f);
+}
+
+.qb-progress__meta {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	font-size: 12px;
+	color: #646970;
+	font-variant-numeric: tabular-nums;
+}
+
+/* --- خط پایین و چیپ‌ها --- */
+.qb-panel__foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 12px;
+}
+
+.qb-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 9px;
+	border-radius: 6px;
+	background: #f6f7f7;
+	border: 1px solid #f0f0f1;
+	font-size: 11px;
+	color: #50575e;
+}
+
+.qb-chip--warn {
+	background: #fdfaec;
+	border-color: #f3e7b8;
+	color: #8a6100;
+}
+
+.qb-alert {
+	margin-top: 12px;
+	padding: 9px 12px;
+	border-radius: 8px;
+	background: #fcf0f1;
+	border: 1px solid #f0b8ba;
+	color: #b32d2e;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* --- کارت‌های شمارندهٔ لینک‌دار --- */
+.qb-metric--link {
+	text-decoration: none;
+	color: inherit;
+	transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.qb-metric--link:hover,
+.qb-metric--link:focus {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+	outline: none;
+}
+
+.qb-metric--link .qb-metric__label::after {
+	content: " ↗";
+	font-size: 10px;
+	color: #8c8f94;
+}
+
+/* --- نوار زندهٔ سینک جاری (داخل باکس آرشیو) --- */
+.qb-live-strip {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px dashed #e2e4e7;
+}
+
+/* --- خلاصهٔ صفحه‌بندی گزارش --- */
+.qb-log-summary {
+	margin: 10px 0 8px;
+	color: #646970;
+	font-size: 12px;
+}
+
+/* --- ستون فروشگاه در صفحهٔ محصولات با خطا --- */
+.qb-store-type {
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* --- دکمه‌ها و وضعیت بازبررسی خطاها --- */
+.qb-resync-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 14px 0 10px;
+}
+
+.qb-resync-msg,
+.qb-resync-status {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.qb-resync-status {
+	display: inline-block;
+	margin-inline-start: 8px;
+}
+
+.qb-status--ok { color: #007017; }
+.qb-status--warn { color: #8a6100; }
+.qb-status--err { color: #b32d2e; }
+.qb-status--muted { color: #646970; }
+
+.qb-error-message { color: #b32d2e; }
+
+.qb-resync-notice { margin: 0 0 12px; }
+
+
+@media (prefers-reduced-motion: reduce) {
+	.qb-progress__bar { transition: none; }
+	.qb-live-dot { animation: none; }
+}
+
+/* --- رسپانسیو: باکس بالا و کارت بازبررسی --- */
+@media screen and (max-width: 782px) {
+	.qb-panel {
+		padding: 14px;
+		border-radius: 12px;
+	}
+
+	.qb-panel__top {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.qb-panel__window {
+		font-size: 14px;
+	}
+
+	.qb-badges {
+		width: 100%;
+	}
+
+	.qb-pill {
+		white-space: normal;
+	}
+
+	.qb-metrics {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.qb-metric__value {
+		font-size: 18px;
+	}
+}
+
+@media screen and (max-width: 480px) {
+	.qb-panel__window {
+		font-size: 13px;
+	}
+
+	.qb-metrics {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* --- دکمه و مودال زمانبند سرور (کرون) --- */
+.qb-cron-trigger {
+	margin: 10px 0 14px;
+}
+
+.qb-cron-open.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 34px;
+	margin: 0;
+	padding: 0 14px 0 10px;
+	border: 1px solid #c9d7e8;
+	border-radius: 999px;
+	background: #fff;
+	color: #1d4f7a;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+	transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.qb-cron-open.button:hover {
+	border-color: #8bb8e0;
+	background: #f0f6fc;
+	color: #0a4b78;
+	box-shadow: 0 4px 12px rgba(34, 113, 177, 0.14);
+	transform: translateY(-1px);
+}
+
+.qb-cron-open.button:active {
+	transform: none;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.qb-cron-open .dashicons {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	margin: 0;
+	border-radius: 50%;
+	background: #e8f1fb;
+	color: #2271b1;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.qb-cron-open .dashicons::before {
+	line-height: 1;
+}
+
+.qb-cron-modal {
+	width: min(560px, calc(100vw - 32px));
+	max-height: calc(100vh - 64px);
+	padding: 0;
+	border: 0;
+	border-radius: 14px;
+	background: #fff;
+	color: #1d2327;
+	box-shadow: 0 24px 60px rgba(16, 24, 40, 0.24);
+	direction: rtl;
+	text-align: right;
+}
+
+.qb-cron-modal[open] {
+	animation: qb-modal-in 0.16s ease-out;
+}
+
+.qb-cron-modal::backdrop {
+	background: rgba(16, 24, 40, 0.55);
+}
+
+@keyframes qb-modal-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px) scale(0.99);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.qb-cron-modal__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 20px 14px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.qb-cron-modal__head h2 {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.qb-cron-modal__sub {
+	margin: 3px 0 0;
+	color: #646970;
+	font-size: 12px;
+}
+
+.qb-cron-modal__close {
+	flex: 0 0 auto;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #646970;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.qb-cron-modal__close:hover {
+	background: #f0f0f1;
+	color: #1d2327;
+}
+
+.qb-cron-modal__close:focus-visible,
+.qb-cron-open:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.qb-cron-modal__body {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 16px 20px;
+}
+
+.qb-cron-field__label {
+	display: block;
+	margin-bottom: 6px;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.qb-cron-field__row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.qb-cron-field__code {
+	flex: 1 1 auto;
+	min-width: 0;
+	direction: ltr;
+	unicode-bidi: embed;
+	text-align: left;
+	padding: 8px 10px;
+	background: #f6f7f7;
+	border: 1px solid #e2e4e7;
+	border-radius: 8px;
+	font-size: 11px;
+	line-height: 1.7;
+	word-break: break-all;
+}
+
+.qb-cron-modal__note {
+	margin: 0;
+	padding: 12px 20px 18px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.qb-cron-modal__note code {
+	font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qb-cron-modal[open] {
+		animation: none;
+	}
+}
+
+.qb-copy-btn {
+	font-size: 11px !important;
+	min-height: 24px !important;
+	line-height: 1 !important;
+	padding: 0 8px !important;
+}
+
+.qb-copy-btn.is-copied {
+	color: #00a32a;
+	border-color: #00a32a;
+}
