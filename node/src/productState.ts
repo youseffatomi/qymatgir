@@ -20,6 +20,8 @@ export interface VariationSnapshot {
   specialOffers: string;
   /** 'yes' means the variation is listed in the amazing-offers slider. */
   insliderSpecialOffers: string;
+  /** Term slug of the amazing-offers category ('' means not set). */
+  offProductCat: string;
   stock: number;
   manageStock: boolean;
   /** null means the attributes couldn't be reconstructed; the product is treated as changed. */
@@ -165,7 +167,7 @@ async function readVariations(
   const rows = await q<{ post_id: number; meta_key: string; meta_value: string | null }>(
     `SELECT post_id, meta_key, meta_value FROM ${table('postmeta')}
      WHERE post_id IN (${placeholders})
-       AND (meta_key IN ('_regular_price','_sale_price','_sale_price_dates_from','_sale_price_dates_to','_stock','_manage_stock','special_offers','inslider_special_offers')
+       AND (meta_key IN ('_regular_price','_sale_price','_sale_price_dates_from','_sale_price_dates_to','_stock','_manage_stock','special_offers','inslider_special_offers','off_product_cat')
             OR LEFT(meta_key, 10) = 'attribute_')`,
     ids,
   );
@@ -245,6 +247,7 @@ async function readVariations(
       saleDatesTo: String(meta.get('_sale_price_dates_to') ?? ''),
       specialOffers: String(meta.get('special_offers') ?? ''),
       insliderSpecialOffers: String(meta.get('inslider_special_offers') ?? ''),
+      offProductCat: String(meta.get('off_product_cat') ?? ''),
       stock: toStock(meta.get('_stock')),
       manageStock: toBool(meta.get('_manage_stock')),
       attrs: variationResolved ? attrs : null,

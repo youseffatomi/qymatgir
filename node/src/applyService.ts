@@ -229,6 +229,10 @@ export class ApplyService {
         if ('yes' === previous.insliderSpecialOffers) {
           metaData.push({ key: 'inslider_special_offers', value: 'yes' });
         }
+        // Keep the amazing-offers category (term slug) of the matching old variation.
+        if ('' !== previous.offProductCat) {
+          metaData.push({ key: 'off_product_cat', value: previous.offProductCat });
+        }
         if (metaData.length > 0) {
           data.meta_data = metaData;
         }
